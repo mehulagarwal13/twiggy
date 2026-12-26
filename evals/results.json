@@ -135,5 +135,51 @@
       "genie: Order placed: ord_RNvi2zoUEADv, ₹343, arriving in about 36 min."
     ],
     "model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 4,
+    "tokensIn": 10675,
+    "tokensOut": 852,
+    "ms": 20878,
+    "transcript": [
+      "user: a vegetarian dinner without dairy under 350",
+      "search_restaurants({\"diet\":\"veg\",\"exclude_allergens\":[\"dairy\"],\"limit\":10,\"max_price\":350,\"veg_only\":true})",
+      "genie: Do you have a particular cuisine or dish in mind for your vegetarian, dairy‑free dinner?",
+      "user: Yes, please go ahead with your best suggestion.",
+      "add_to_cart({\"diet\":\"veg\",\"dish_id\":\"D0007\",\"exclude_allergens\":[\"dairy\"],\"quantity\":1,\"replace_cart\":true,\"max_total\":350})",
+      "preview_order({\"diet\":\"veg\",\"exclude_allergens\":[\"dairy\"],\"max_total\":350})",
+      "genie: Here’s your order preview:\n\n- **Medu Vada** (Chaat Hub 1) – 1 × ₹286 = ₹286  \n**Total:** ₹286  \n**ETA:** ~41 minutes  \n\nLet me know if you’d like to place the order or make any changes.\n\n**Chaat Hub 1**\n• 1 × Medu Vada: ₹286\nTotal ₹286 · about 41 min · to Bengaluru city centre\nReply **yes** to place this order.",
+      "user: yes",
+      "place_order({\"confirmation_id\":\"conf_JepLeSxhie75NCsV\",\"confirm_high_value\":false})",
+      "genie: Order placed: ord_73383JbHteZ3, ₹286, arriving in about 41 min."
+    ],
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 4,
+    "tokensIn": 8150,
+    "tokensOut": 633,
+    "ms": 9361,
+    "transcript": [
+      "user: chicken biryani for two",
+      "search_restaurants({\"diet\":\"nonveg\",\"exclude_allergens\":[],\"limit\":5,\"query\":\"chicken biryani\"})",
+      "add_to_cart({\"diet\":\"nonveg\",\"dish_id\":\"D1678\",\"exclude_allergens\":[],\"quantity\":2})",
+      "preview_order({\"diet\":\"nonveg\",\"exclude_allergens\":[]})",
+      "genie: Got it! 2 Hyderabadi Chicken Biryani from **Masala Cafe 68** – ₹462 total, ETA 32 min.  \nDo you want to place the order?\n\n**Masala Cafe 68**\n• 2 × Hyderabadi Chicken Biryani: ₹462\nTotal ₹462 · about 32 min · to Mumbai city centre\nReply **yes** to place this order.",
+      "user: yes",
+      "place_order({\"confirmation_id\":\"conf_wnwTYDzH3eXdF7y1\",\"confirm_high_value\":false})",
+      "genie: Order placed: ord_npJaweSTw5Am, ₹462, arriving in about 32 min."
+    ],
+    "model": "openai/gpt-oss-20b"
   }
 ]
