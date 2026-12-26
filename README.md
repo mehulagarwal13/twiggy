@@ -10,6 +10,14 @@ Food ordering through any MCP-capable assistant, or through Genie, Twiggy's own 
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for how it fits together.
 
+## Live demo
+
+- App: https://twiggy-genie-s3ld.onrender.com
+- MCP server: `https://twiggy-genie-s3ld.onrender.com/mcp`
+- Test token: `POST https://twiggy-genie-s3ld.onrender.com/api/eval/token`
+
+It runs on a free plan that sleeps when idle, so the first request can take about a minute. Chat uses a free LLM tier and may hit its rate limits.
+
 ## Run it
 
 Needs Node 22 or newer. No database server is needed: without `DATABASE_URL` it uses embedded Postgres in `.pgdata/`.
