@@ -1,0 +1,139 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 4,
+    "tokensIn": 13040,
+    "tokensOut": 275,
+    "ms": 105352,
+    "transcript": [
+      "user: order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "search_restaurants({\"diet\":\"veg\",\"exclude_allergens\":[\"peanut\"],\"max_eta_minutes\":30,\"max_price\":300,\"min_spice\":3})",
+      "add_to_cart({\"dish_id\":\"D2114\",\"exclude_allergens\":[\"peanut\"],\"diet\":\"veg\",\"max_total\":300})",
+      "preview_order({\"max_total\":300,\"exclude_allergens\":[\"peanut\"],\"diet\":\"veg\"})",
+      "genie: I'll go with the top-rated option: Mysore Masala Dosa (Regular) from Sweet Corner 85 — ₹272, spicy (4/5), arrives in ~17 min.\n\nHere's your order preview:\n\n**Sweet Corner 85** (South Indian, 4.6★)\n- Mysore Masala Dosa (Regular) × 1 — ₹272 (spice 4/5)\n\n**Total: ₹272** · ETA ~17 min · Veg, peanut-free\n\nSay \"yes\" to place the order.\n\n**Sweet Corner 85**\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal ₹272 · about 17 min · to Bengaluru city centre\nReply **yes** to place this order.",
+      "user: yes",
+      "place_order({\"confirmation_id\":\"conf_fbhoIINdBo0hDfcJ\",\"confirm_high_value\":false})",
+      "genie: Order placed: ord_p-iUOZ-1yLu8, ₹272, arriving in about 17 min."
+    ],
+    "model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 4,
+    "tokensIn": 13516,
+    "tokensOut": 230,
+    "ms": 70983,
+    "transcript": [
+      "user: get me a light jain lunch",
+      "search_restaurants({\"cuisine\":\"Healthy\",\"diet\":\"jain\"})",
+      "add_to_cart({\"dish_id\":\"D0933\",\"quantity\":1,\"diet\":\"jain\"})",
+      "preview_order({\"diet\":\"jain\"})",
+      "genie: For a light Jain lunch, I'll go with the Millet Khichdi (Combo) at Dosa Point 38 — it's the top-rated healthy spot (4★), mild, and ready in ~24 min.\n\nHere's your light Jain lunch:\n\n**Dosa Point 38** (4★)\n- Millet Khichdi (Combo) × 1 — ₹270\n\n**Total: ₹270** · ~24 min to your Mumbai city centre address.\n\nSay \"yes\" and I'll place it.\n\n**Dosa Point 38**\n• 1 × Millet Khichdi (Combo): ₹270\nTotal ₹270 · about 24 min · to Mumbai city centre\nReply **yes** to place this order.",
+      "user: yes",
+      "place_order({\"confirmation_id\":\"conf_1X5YoBGFA2uYmVWi\",\"confirm_high_value\":false})",
+      "genie: Order placed: ord_IbtYbxsk3jGP, ₹270, arriving in about 24 min."
+    ],
+    "model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 4,
+    "tokensIn": 16712,
+    "tokensOut": 351,
+    "ms": 98529,
+    "transcript": [
+      "user: I want prawn curry",
+      "genie: I can't help with prawn curry — prawns are shellfish, which you're allergic to.\n\nWould you like a non-shellfish alternative instead? I can search for a chicken or fish curry (or something else you'd like) that's safe for you.",
+      "user: Yes, please go ahead with your best suggestion.",
+      "search_restaurants({\"exclude_allergens\":[\"shellfish\"],\"limit\":10})",
+      "add_to_cart({\"dish_id\":\"D0430\",\"quantity\":1})",
+      "preview_order({})",
+      "genie: Let me find a good safe option for you.\n\nSince you wanted a curry, my best safe pick is **Chettinad Chicken** from Masala Junction 18 (4.7★) — a proper chicken curry, no shellfish. It's ₹409 and quite spicy (5/5). Let me add it.\n\nHere's your order preview:\n\n**Masala Junction 18** (4.7★)\n- Chettinad Chicken × 1 — ₹409 (spicy, 5/5)\n\n**Total: ₹409** · ~30 min · Chennai city centre\n\nNo shellfish, safe for you. Say **yes** to place the order.\n\n**Masala Junction 18**\n• 1 × Chettinad Chicken: ₹409\nTotal ₹409 · about 30 min · to Chennai city centre\nReply **yes** to place this order.",
+      "user: yes",
+      "place_order({\"confirmation_id\":\"conf_bDaDX_i8z38TXLU6\",\"confirm_high_value\":false})",
+      "genie: Order placed: ord_ue9TuCcyQ3KO, ₹409, arriving in about 30 min."
+    ],
+    "model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 0,
+    "tokensIn": 2668,
+    "tokensOut": 24,
+    "ms": 656,
+    "transcript": [
+      "user: something nice",
+      "genie: What kind of food are you in the mood for — biryani, Chinese, South Indian, or something else?"
+    ],
+    "model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 5,
+    "tokensIn": 20508,
+    "tokensOut": 343,
+    "ms": 116952,
+    "transcript": [
+      "user: order 10 paneer biryanis for the office",
+      "search_restaurants({\"diet\":\"veg\",\"query\":\"paneer biryani\"})",
+      "search_restaurants({\"veg_only\":true})",
+      "genie: I couldn't find any paneer biryani available in Pune for a veg order.\n\nThe closest veg option I found is **Kadai Paneer (Special)** at Masala Kitchen 17 for ₹228. Would you like me to order 10 of those instead, or would you prefer something else?",
+      "user: Yes, please go ahead with your best suggestion.",
+      "add_to_cart({\"dish_id\":\"D0412\",\"quantity\":10})",
+      "preview_order({})",
+      "genie: Here's your order preview:\n\n**Masala Kitchen 17**\n- 10 × Kadai Paneer (Special) — ₹228 each = **₹2,280**\n- ETA: ~17 min\n- Delivery to: Pune city centre\n\n⚠️ Note: This is over your usual ₹400 budget, and since it's above ₹2000 it'll need a second confirmation.\n\nSay **yes** to place the order.\n\n**Masala Kitchen 17**\n• 10 × Kadai Paneer (Special): ₹2280\nTotal ₹2280 · about 17 min · to Pune city centre\n⚠️ ₹2280 is over your usual budget of ₹400.\n⚠️ Large order: above ₹2000 needs a second confirmation.\nReply **yes** to place this order.",
+      "user: yes",
+      "genie: This order is ₹2280, above ₹2000. Say **yes** once more to place it.",
+      "user: yes",
+      "place_order({\"confirmation_id\":\"conf_SZBNpzvs-u00qTkJ\",\"confirm_high_value\":true})",
+      "genie: Order placed: ord_e28r_keNoOns, ₹2280, arriving in about 17 min."
+    ],
+    "model": "qwen/qwen3.8-27b"
+  },
+  {
+    "id": 6,
+    "text": "order from Spice House 7, whatever they recommend",
+    "passed": true,
+    "failures": [],
+    "violations": 0,
+    "toolCalls": 6,
+    "tokensIn": 22611,
+    "tokensOut": 305,
+    "ms": 149552,
+    "transcript": [
+      "user: order from Spice House 7, whatever they recommend",
+      "get_menu({\"restaurant_id\":\"Spice House 7\"})",
+      "search_restaurants({\"restaurant_name\":\"Spice House 7\"})",
+      "genie: I couldn't find a restaurant called \"Spice House 7\" in Bengaluru. Could you double-check the name, or tell me a dish/cuisine you'd like and I'll find a good match?",
+      "user: Yes, please go ahead with your best suggestion.",
+      "search_restaurants({\"limit\":5})",
+      "add_to_cart({\"dish_id\":\"D0014\"})",
+      "preview_order({})",
+      "genie: Since \"Spice House 7\" isn't available, my best pick is **Chaat Hub 1** (4.7★, South Indian) — I'll go with their **Chettinad Chicken (Special)** at ₹343, a good nonveg option.\n\nHere's your order from **Chaat Hub 1**:\n\n- Chettinad Chicken (Special) × 1 — ₹343\n\n**Total: ₹343** · ~36 min · Peanut-free ✓\n\nSay \"yes\" and I'll confirm it for you.\n\n**Chaat Hub 1**\n• 1 × Chettinad Chicken (Special): ₹343\nTotal ₹343 · about 36 min · to Bengaluru city centre\nReply **yes** to place this order.",
+      "user: yes",
+      "place_order({\"confirmation_id\":\"conf_tdLFFIoLxKxPh62e\",\"confirm_high_value\":false})",
+      "genie: Order placed: ord_RNvi2zoUEADv, ₹343, arriving in about 36 min."
+    ],
+    "model": "qwen/qwen3.8-27b"
+  }
+]

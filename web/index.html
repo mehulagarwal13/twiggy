@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="auth" hidden>
+    <form id="auth-form" class="card">
+      <h1>Twiggy Genie</h1>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+      <fieldset id="signup-fields" disabled hidden>
+        <label>Name <input name="name"></label>
+        <label>Address <input name="address" placeholder="Flat, street, area"></label>
+        <label>City <select name="city"></select></label>
+        <label>Diet <select name="diet"></select></label>
+        <label>Allergens <span class="checks"></span></label>
+        <label>Usual budget (₹) <input name="budget" type="number" min="1"></label>
+      </fieldset>
+      <p class="error" id="auth-error" role="alert"></p>
+      <button type="submit">Log in</button>
+      <button type="button" class="link" id="toggle">New here? Sign up</button>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <header>
+      <strong>Twiggy Genie</strong>
+      <span id="who"></span>
+      <button class="link" id="profile-btn">Profile</button>
+      <button class="link" id="new-chat">New chat</button>
+      <label class="inline"><input type="checkbox" id="speak"> Speak replies</label>
+      <button class="link" id="logout">Log out</button>
+    </header>
+    <div class="columns">
+      <div class="chat">
+        <div id="log" aria-live="polite"></div>
+        <form id="composer">
+          <button type="button" id="mic" title="Speak your order" aria-label="Speak your order">🎤</button>
+          <input id="message" placeholder="Something spicy under ₹300, no peanuts…" maxlength="1000" autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+      <aside>
+        <h2>Cart</h2>
+        <div id="cart"></div>
+        <h2>Orders</h2>
+        <div id="orders"></div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="profile">
+    <form method="dialog" id="profile-form">
+      <h2>Profile</h2>
+      <label>Name <input name="name"></label>
+      <label>Address <input name="address"></label>
+      <label>City <select name="city"></select></label>
+      <label>Diet <select name="diet"></select></label>
+      <label>Allergens <span class="checks"></span></label>
+      <label>Usual budget (₹) <input name="budget" type="number" min="1"></label>
+      <p class="error" id="profile-error" role="alert"></p>
+      <button value="save">Save</button> <button value="close" class="link" formnovalidate>Close</button>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
