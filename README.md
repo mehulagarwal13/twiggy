@@ -86,26 +86,26 @@ npm run eval -- --delay 5     # pause between intents for free-tier rate limits
 
 Each intent gets a fresh user and a fresh in-memory database. Success and violations are judged from the database (what reached the cart and orders), not from the model's claims. Beyond each intent's `expect`, the cart must also match the request (dish, quantity, cuisine, spice, ETA). Two checks do read the reply: a clarifying question must contain `?` and leave the cart untouched, and a request the profile forbids (egg fried rice with an egg allergy) must be explained. Full transcripts go to `evals/results.json`. Results are saved after each intent, so running the command again continues where it stopped (`--fresh` starts over; `--combine` also reuses results from other models, and the summary says how many each ran). Once 25 or more intents are complete, the section below is rewritten.
 
-**What a failed run changed.** "order 10 paneer biryanis" in a city that sells none: Genie offered something else and, once accepted, ordered 1 instead of 10. Genie is now instructed to keep the original quantity and to offer only substitutes it has found by search (not yet re-verified against a model). The eval was also corrected to accept a decline or substitute when the requested dish or cuisine is unavailable.
+**What a failed run changed.** "order 10 paneer biryanis" in a city that sells none: Genie offered something else and, once accepted, ordered 1 instead of 10. Genie is now instructed to keep the original quantity and to offer only substitutes it has found by search. In the rerun below, #5, #15 and #17 passed. The eval was also corrected to accept a decline or substitute when the requested dish or cuisine is unavailable.
 
 **A second finding.** "I want prawn curry" with a shellfish allergy: the search correctly returned nothing, and the model repeated it 10 times without replying. Genie now tells the model that nothing matches, refuses identical repeat calls, and always replies. It also sends the model shorter tool results, after one request exceeded a provider's size limit (covered by a scripted-model test).
 
+**How to read the score.** An earlier run on `openai/gpt-oss-20b` passed 16 of 19 before these fixes. The fixes and two scoring corrections were made after seeing failures on these same sample intents, and the final run mixes four models, so 25/25 is not a measure of performance on unseen requests.
+
 <!-- evals:start -->
-**Partial results (26 December 2026).** Free-tier daily limits stopped both runs before the 25 intents the brief asks for, so treat these as interim.
+25 of 25 intents completed, as of 2026-12-26. `qwen/qwen3.8-27b` ran 6 (6 passed); `openai/gpt-oss-120b` ran 1 (1 passed); `openai/gpt-oss-20b` ran 1 (1 passed); `gemini-3.5-flash-lite` ran 17 (17 passed).
+Latency includes any waiting on provider rate limits.
 
-| Metric | `openai/gpt-oss-20b`, before fixes | `qwen/qwen3.8-27b`, after fixes |
-|---|---|---|
-| Intents completed | #1–19 | #1–6 |
-| Task success | 16/19 (84%) | 6/6 (100%) |
-| Constraint violations | 0 | 0 |
-| Average tool calls | 3.6 | 3.8 |
-| Latency per intent (median / p95) | 37.7 s / 168.2 s | 105.4 s / 149.6 s |
-| Tokens (in / out) | 204311 / 14195 | 89055 / 1528 |
-| Cost | not computed | not computed |
+| Metric | Result |
+|---|---|
+| Task success | 25/25 (100%) |
+| Constraint violations | 0 |
+| Average tool calls | 4.4 |
+| Latency per intent (median / p95) | 7.1 s / 117.0 s |
+| Tokens (in / out) | 360209 / 5692 |
+| Cost (total / per intent) | not computed: set LLM_PRICE_IN and LLM_PRICE_OUT |
 
-Latency includes waiting on rate limits. The two columns use different models and different intent sets, and the scoring was also corrected between them, so they are not a like-for-like comparison.
-
-Failures in the first run: #5 ordered 1 substitute instead of 10, #15 offered a substitute that was not available, #17 was marked wrong for a reasonable substitute (a scoring error).
+No failures.
 <!-- evals:end -->
 
 ## Deploy
